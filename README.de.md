@@ -23,32 +23,8 @@ Spielt Videos aus Webseiten in einem schwebenden Fenster ab.
 - **Tastenkürzel:** ⌥P
 - **Sprachen:** Deutsch und Englisch
 
-## Selbst bauen
-
-Benötigt macOS 14, Safari 17.5, Xcode und ein kostenloses „Apple Development“-Zertifikat (Xcode › Einstellungen › Accounts).
-
-```bash
-./install.sh
-```
-
-Danach in Safari unter Einstellungen › Erweiterungen „Floatly“ aktivieren und den Zugriff auf Websites erlauben.
-
-## Für andere Macs
-
-```bash
-./make-dmg.sh
-```
-
-Erzeugt ein DMG für Apple- und Intel-Macs im Ordner `dist/`. Ohne Developer-ID-Zertifikat und Beglaubigung durch Apple blockiert macOS auf fremden Rechnern das erste Öffnen; Näheres steht im Kopf des Skripts.
-
 ## Gut zu wissen
 
 Safari erlaubt Bild in Bild erst nach einer Aktion auf der Seite selbst. Hast du dort noch nichts angeklickt, erscheint auf dem Video der Knopf „Bild in Bild starten“.
 
 Die Erweiterung braucht Zugriff auf die Websites, um deren Videos zu finden. Sie überträgt nichts. Gespeichert werden nur deine Einstellungen, und zwar lokal auf dem Mac.
-
-## Aufbau
-
-- `Extension/` – die Erweiterung: `background.js` (Symbol, Menü und Kürzel), `unlock.js` (hebt Safaris Sperre beim ersten Klick auf), `autopip.js` (Start beim Tabwechsel), `youtube.js` (Player-Knopf), `options.html`/`options.js` (Einstellungsseite), `settings.js` (gemeinsame Vorgaben)
-- `Floatly/` – Xcode-Projekt der App, die Safari als Hülle braucht
-- `tools/make-icons.swift` – zeichnet die Symbole
