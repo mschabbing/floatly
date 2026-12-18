@@ -55,3 +55,8 @@ body.state-on > :is(.state-off, .state-unknown),
 body.state-off > :is(.state-on, .state-unknown) {
     display: none;
 }
+
+html:not([lang=de]) [lang=de],
+html[lang=de] [lang=en] {
+    display: none;
+}

@@ -1,20 +1,42 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
     <link rel="stylesheet" href="../Style.css">
     <script src="../Script.js" defer></script>
 </head>
+<!-- ViewController sets the language of <html>; Style.css hides the other one. -->
 <body>
     <img src="../Icon.png" width="104" height="104" alt="">
     <h1>Floatly</h1>
-    <p class="state state-unknown">Status wird geprüft</p>
-    <p class="state state-on">In Safari aktiviert</p>
-    <p class="state state-off">In Safari noch nicht aktiviert</p>
-    <p class="hint state-unknown">Aktiviere die Erweiterung in Safari unter Einstellungen › Erweiterungen.</p>
-    <p class="hint state-on">Klicke in Safari auf das Symbol in der Symbolleiste, um ein Video schweben zu lassen. Ein Rechtsklick darauf zeigt die Einstellungen.</p>
-    <p class="hint state-off">Öffne die Safari-Einstellungen und setze unter „Erweiterungen“ den Haken bei „Floatly“.</p>
-    <button class="open-preferences">Safari-Einstellungen öffnen</button>
+    <p class="state state-unknown">
+        <span lang="en">Checking status</span>
+        <span lang="de">Status wird geprüft</span>
+    </p>
+    <p class="state state-on">
+        <span lang="en">Turned on in Safari</span>
+        <span lang="de">In Safari aktiviert</span>
+    </p>
+    <p class="state state-off">
+        <span lang="en">Not yet turned on in Safari</span>
+        <span lang="de">In Safari noch nicht aktiviert</span>
+    </p>
+    <p class="hint state-unknown">
+        <span lang="en">Turn on the extension in Safari under Settings › Extensions.</span>
+        <span lang="de">Aktiviere die Erweiterung in Safari unter Einstellungen › Erweiterungen.</span>
+    </p>
+    <p class="hint state-on">
+        <span lang="en">Click the icon in Safari's toolbar to make a video float. Right-click it to open the settings.</span>
+        <span lang="de">Klicke in Safari auf das Symbol in der Symbolleiste, um ein Video schweben zu lassen. Ein Rechtsklick darauf zeigt die Einstellungen.</span>
+    </p>
+    <p class="hint state-off">
+        <span lang="en">Open Safari's settings and tick “Floatly” under “Extensions”.</span>
+        <span lang="de">Öffne die Safari-Einstellungen und setze unter „Erweiterungen“ den Haken bei „Floatly“.</span>
+    </p>
+    <button class="open-preferences">
+        <span lang="en">Open Safari Settings</span>
+        <span lang="de">Safari-Einstellungen öffnen</span>
+    </button>
 </body>
 </html>

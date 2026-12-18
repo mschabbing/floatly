@@ -1,51 +1,54 @@
 # Floatly
 
-**Bild in Bild für Safari auf dem Mac.**
+English · [Deutsch](README.de.md)
 
-### [⬇ Floatly herunterladen](https://github.com/mschabbing/floatly/releases/latest/download/Floatly.dmg)
+**Picture in Picture for Safari on the Mac.**
 
-Für macOS 14 oder neuer mit Safari 17.5, Apple- und Intel-Macs.
+### [⬇ Download Floatly](https://github.com/mschabbing/floatly/releases/latest/download/Floatly.dmg)
 
-1. DMG öffnen und Floatly in den Ordner „Programme“ ziehen.
-2. Floatly öffnen. Blockiert macOS das, unter Systemeinstellungen › Datenschutz & Sicherheit auf „Dennoch öffnen“ klicken.
-3. In Safari unter Einstellungen › Erweiterungen „Floatly“ aktivieren.
+For macOS 14 or later with Safari 17.5, on Apple silicon and Intel Macs.
 
-## Funktionen
+1. Open the DMG and drag Floatly to the Applications folder.
+2. Open Floatly. If macOS blocks it, go to System Settings › Privacy & Security and click “Open Anyway”.
+3. In Safari, turn on “Floatly” under Settings › Extensions.
 
-Spielt Videos aus Webseiten in einem schwebenden Fenster ab.
+## Features
 
-- **Symbolleiste:** Klick auf das Symbol schaltet das Video der Seite um. Bei mehreren Videos gewinnt das laufende, dann das größte sichtbare.
-- **YouTube:** eigener Knopf in der Steuerleiste des Players.
-- **Automatisch:** Läuft ein Video mit Ton, schwebt es beim Tabwechsel weiter und springt bei der Rückkehr in die Seite zurück. Ausnahmen für einzelne Websites sind möglich.
-- **Einstellungen:** Rechtsklick auf das Symbol in der Symbolleiste. Dort lassen sich der automatische Start und der YouTube-Knopf abschalten.
-- **Tastenkürzel:** ⌥P
+Plays web videos in a floating window.
 
-## Selbst bauen
+- **Toolbar:** Click the icon to toggle the page's video. If there are several, the one playing wins, then the largest visible one.
+- **YouTube:** A button of its own in the player's control bar.
+- **Automatic:** A video playing with sound keeps floating when you switch tabs and returns to the page when you come back. You can exclude individual websites.
+- **Settings:** Right-click the toolbar icon. You can turn off the automatic start and the YouTube button there.
+- **Keyboard shortcut:** ⌥P
+- **Languages:** English and German
 
-Benötigt macOS 14, Safari 17.5, Xcode und ein kostenloses „Apple Development“-Zertifikat (Xcode › Einstellungen › Accounts).
+## Build it yourself
+
+Requires macOS 14, Safari 17.5, Xcode and a free “Apple Development” certificate (Xcode › Settings › Accounts).
 
 ```bash
 ./install.sh
 ```
 
-Danach in Safari unter Einstellungen › Erweiterungen „Floatly“ aktivieren und den Zugriff auf Websites erlauben.
+Then turn on “Floatly” in Safari under Settings › Extensions and allow access to websites.
 
-## Für andere Macs
+## For other Macs
 
 ```bash
 ./make-dmg.sh
 ```
 
-Erzeugt ein DMG für Apple- und Intel-Macs im Ordner `dist/`. Ohne Developer-ID-Zertifikat und Beglaubigung durch Apple blockiert macOS auf fremden Rechnern das erste Öffnen; Näheres steht im Kopf des Skripts.
+Creates a DMG for Apple silicon and Intel Macs in `dist/`. Without a Developer ID certificate and notarization by Apple, macOS blocks the first launch on other Macs; see the top of the script for details.
 
-## Gut zu wissen
+## Good to know
 
-Safari erlaubt Bild in Bild erst nach einer Aktion auf der Seite selbst. Hast du dort noch nichts angeklickt, erscheint auf dem Video der Knopf „Bild in Bild starten“.
+Safari only allows Picture in Picture after you have interacted with the page itself. If you have not clicked anything there yet, a “Start Picture in Picture” button appears on the video.
 
-Die Erweiterung braucht Zugriff auf die Websites, um deren Videos zu finden. Sie überträgt nichts. Gespeichert werden nur deine Einstellungen, und zwar lokal auf dem Mac.
+The extension needs access to websites to find their videos. It transmits nothing. Only your settings are stored, locally on your Mac.
 
-## Aufbau
+## Structure
 
-- `Extension/` – die Erweiterung: `background.js` (Symbol und Kürzel), `unlock.js` (hebt Safaris Sperre beim ersten Klick auf), `autopip.js` (Start beim Tabwechsel), `youtube.js` (Player-Knopf), `options.html`/`options.js` (Einstellungsseite), `settings.js` (gemeinsame Vorgaben)
-- `Floatly/` – Xcode-Projekt der App, die Safari als Hülle braucht
-- `tools/make-icons.swift` – zeichnet die Symbole
+- `Extension/` – the extension: `background.js` (icon, menu and shortcut), `unlock.js` (lifts Safari's restriction on the first click), `autopip.js` (start when switching tabs), `youtube.js` (player button), `options.html`/`options.js` (settings page), `settings.js` (shared defaults)
+- `Floatly/` – Xcode project of the app Safari needs as a container
+- `tools/make-icons.swift` – draws the icons

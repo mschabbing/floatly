@@ -1,0 +1,13 @@
+Floatly – Picture in Picture for Safari
+=======================================
+
+Requires macOS 14 or later and Safari 17.5 or later.
+
+1. Drag "Floatly" to the "Applications" folder.
+2. Open the app in the "Applications" folder.
+   If macOS refuses to open it: close the message, then go to
+   System Settings > Privacy & Security, scroll to the bottom and
+   click "Open Anyway".
+3. In Safari, turn on "Floatly" under Settings > Extensions and
+   choose "Always Allow on Every Website".
+4. Quit Safari once and open it again.

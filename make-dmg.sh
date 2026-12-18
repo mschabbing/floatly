@@ -27,8 +27,9 @@ dmg="$PWD/dist/Floatly.dmg"
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 ditto "$app" "$stage/Floatly.app"
-ln -s /Applications "$stage/Programme"
-cp tools/dmg-anleitung.txt "$stage/Anleitung.txt"
+ln -s /Applications "$stage/Applications"
+cp tools/dmg-de.txt "$stage/Anleitung (Deutsch).txt"
+cp tools/dmg-en.txt "$stage/Instructions (English).txt"
 mkdir -p dist
 hdiutil create -quiet -ov -volname "Floatly" -srcfolder "$stage" -format UDZO "$dmg"
 

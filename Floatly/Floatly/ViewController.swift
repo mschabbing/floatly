@@ -22,6 +22,11 @@ class ViewController: NSViewController, WKNavigationDelegate, WKScriptMessageHan
 
         self.webView.configuration.userContentController.add(self, name: "controller")
 
+        let language = isGerman ? "de" : "en"
+        self.webView.configuration.userContentController.addUserScript(WKUserScript(
+            source: "document.documentElement.lang = '\(language)'",
+            injectionTime: .atDocumentStart, forMainFrameOnly: true))
+
         self.webView.loadFileURL(Bundle.main.url(forResource: "Main", withExtension: "html")!, allowingReadAccessTo: Bundle.main.resourceURL!)
     }
 
