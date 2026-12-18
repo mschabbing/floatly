@@ -1,0 +1,23 @@
+{
+  "name": {"message": "Floatly"},
+  "description": {"message": "Plays web videos in a floating window."},
+  "toggle": {"message": "Toggle Picture in Picture"},
+  "noVideo": {"message": "No video found on this page"},
+  "start": {"message": "Start Picture in Picture"},
+  "autoLabel": {"message": "Start automatically when switching tabs"},
+  "autoHint": {"message": "A video playing with sound keeps floating when you leave its tab and returns to the page when you come back."},
+  "excludedLabel": {"message": "Exceptions"},
+  "excludedHint": {"message": "Picture in Picture does not start automatically on these websites."},
+  "youtubeLabel": {"message": "Show YouTube button"},
+  "youtubeHint": {"message": "Shows the Picture in Picture button in the YouTube player's control bar."},
+  "settingsTitle": {"message": "Settings"},
+  "openSettings": {"message": "Settings …"},
+  "autoSection": {"message": "Automatic start"},
+  "add": {"message": "Add"},
+  "remove": {"message": "Remove $1"},
+  "invalidSite": {"message": "Enter a website such as example.com."},
+  "controlsSection": {"message": "Controls"},
+  "shortcutLabel": {"message": "Keyboard shortcut"},
+  "shortcutHint": {"message": "Change it in Safari › Settings › Extensions."},
+  "privacy": {"message": "Changes apply immediately. All settings stay on this Mac."}
+}

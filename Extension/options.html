@@ -1,0 +1,98 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+      :root {
+        color-scheme: light dark;
+        --page: light-dark(#f5f5f7, #1c1c1e);
+        --card: light-dark(#fff, #2a2a2c);
+        --field: light-dark(#fff, #1c1c1e);
+        --text: light-dark(#1d1d1f, #f5f5f7);
+        --muted: light-dark(#6a6a6f, #a1a1a6);
+        --line: light-dark(#e3e3e6, #3d3d40);
+        --accent: #c74a05;
+        --error: light-dark(#c4271b, #ff8a80);
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 48px 20px; background: var(--page); color: var(--text); font: 14px/1.45 -apple-system, sans-serif; }
+      main { max-width: 580px; margin: 0 auto; }
+      header { display: flex; align-items: center; gap: 14px; margin-bottom: 32px; }
+      header img { width: 64px; height: 64px; }
+      h1 { margin: 0; font-size: 22px; line-height: 1.25; letter-spacing: -.01em; }
+      h2 { margin: 28px 0 8px 16px; font-size: 13px; font-weight: 600; }
+      [hidden] { display: none !important; }
+      p { margin: 0; }
+      .muted { color: var(--muted); font-size: 13px; }
+      .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+      .row { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px 16px; }
+      .row + .row, .row + fieldset { border-top: 1px solid var(--line); }
+      .title { display: block; font-weight: 500; }
+      input[type=checkbox] { flex: none; margin: 0; accent-color: var(--accent); }
+      fieldset { margin: 0; padding: 14px 16px 16px; border: 0; min-width: 0; }
+      fieldset:disabled { opacity: .45; }
+      form { display: flex; gap: 8px; margin-top: 10px; }
+      input[type=text] { flex: 1; min-width: 0; height: 32px; padding: 0 10px; font: inherit; color: inherit; background: var(--field); border: 1px solid light-dark(#c9c9ce, #55555a); border-radius: 7px; }
+      button { font: inherit; color: inherit; }
+      form button { height: 32px; padding: 0 14px; font-weight: 500; color: #fff; background: var(--accent); border: 0; border-radius: 7px; }
+      :focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 50%, transparent); outline-offset: 1px; }
+      #error { color: var(--error); font-size: 13px; }
+      #error:not(:empty) { margin-top: 6px; }
+      ul { list-style: none; margin: 12px 0 0; padding: 0; border: 1px solid var(--line); border-radius: 8px; }
+      ul:empty { display: none; }
+      li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 4px 4px 12px; overflow-wrap: anywhere; }
+      li + li { border-top: 1px solid var(--line); }
+      li button { flex: none; width: 28px; height: 28px; padding: 6px; color: var(--muted); background: none; border: 0; border-radius: 6px; }
+      li button:enabled:hover { color: var(--text); background: var(--line); }
+      li svg { display: block; width: 16px; height: 16px; }
+      kbd { flex: none; padding: 3px 9px; font: 500 13px -apple-system, sans-serif; background: var(--page); border: 1px solid var(--line); border-radius: 6px; }
+      footer { margin: 24px 16px 0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="images/icon-256.png" alt="">
+        <div>
+          <h1 data-i18n="name"></h1>
+          <p class="muted" id="version"></p>
+        </div>
+      </header>
+
+      <h2 data-i18n="autoSection"></h2>
+      <section class="card">
+        <label class="row">
+          <span><span class="title" data-i18n="autoLabel"></span><span class="muted" data-i18n="autoHint"></span></span>
+          <input type="checkbox" switch id="auto">
+        </label>
+        <fieldset id="exceptions">
+          <label for="site" class="title" data-i18n="excludedLabel"></label>
+          <p class="muted" data-i18n="excludedHint"></p>
+          <form id="add">
+            <input type="text" id="site" placeholder="example.com" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="error">
+            <button data-i18n="add"></button>
+          </form>
+          <p id="error" role="alert"></p>
+          <ul id="excluded"></ul>
+        </fieldset>
+      </section>
+
+      <h2 data-i18n="controlsSection"></h2>
+      <section class="card">
+        <label class="row">
+          <span><span class="title" data-i18n="youtubeLabel"></span><span class="muted" data-i18n="youtubeHint"></span></span>
+          <input type="checkbox" switch id="youtubeButton">
+        </label>
+        <div class="row" id="shortcutRow" hidden>
+          <span><span class="title" data-i18n="shortcutLabel"></span><span class="muted" data-i18n="shortcutHint"></span></span>
+          <kbd id="shortcut"></kbd>
+        </div>
+      </section>
+
+      <footer class="muted" data-i18n="privacy"></footer>
+    </main>
+    <script src="settings.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

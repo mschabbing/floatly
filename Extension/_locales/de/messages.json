@@ -1,0 +1,23 @@
+{
+  "name": {"message": "Floatly"},
+  "description": {"message": "Spielt Videos aus Webseiten in einem schwebenden Fenster ab."},
+  "toggle": {"message": "Bild in Bild ein/aus"},
+  "noVideo": {"message": "Kein Video auf dieser Seite gefunden"},
+  "start": {"message": "Bild in Bild starten"},
+  "autoLabel": {"message": "Beim Tabwechsel automatisch starten"},
+  "autoHint": {"message": "Läuft ein Video mit Ton, schwebt es weiter, sobald du den Tab verlässt. Bei der Rückkehr springt es in die Seite zurück."},
+  "excludedLabel": {"message": "Ausnahmen"},
+  "excludedHint": {"message": "Auf diesen Websites startet Bild in Bild nicht automatisch."},
+  "youtubeLabel": {"message": "YouTube-Knopf anzeigen"},
+  "youtubeHint": {"message": "Zeigt den Knopf für Bild in Bild in der Steuerleiste des YouTube-Players."},
+  "settingsTitle": {"message": "Einstellungen"},
+  "openSettings": {"message": "Einstellungen …"},
+  "autoSection": {"message": "Automatischer Start"},
+  "add": {"message": "Hinzufügen"},
+  "remove": {"message": "$1 entfernen"},
+  "invalidSite": {"message": "Gib eine Website wie example.com ein."},
+  "controlsSection": {"message": "Bedienung"},
+  "shortcutLabel": {"message": "Tastenkürzel"},
+  "shortcutHint": {"message": "Ändern unter Safari › Einstellungen › Erweiterungen."},
+  "privacy": {"message": "Änderungen gelten sofort. Alle Einstellungen bleiben auf diesem Mac."}
+}
