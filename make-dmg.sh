@@ -1,5 +1,6 @@
 #!/bin/zsh
-# Baut dist/Floatly-<Version>.dmg für Apple- und Intel-Macs.
+# Baut dist/Floatly.dmg für Apple- und Intel-Macs.
+# Der Name bleibt gleich, damit der Download-Link in der README immer passt.
 #   ./make-dmg.sh
 #   NOTARY_PROFILE=<name> ./make-dmg.sh    zusätzlich von Apple beglaubigen lassen
 # Mit einem "Developer ID Application"-Zertifikat im Schlüsselbund wird damit
@@ -11,7 +12,8 @@ out="$PWD/build/dmg"
 app="$out/Build/Products/Release/Floatly.app"
 
 settings=(-destination "generic/platform=macOS" "ARCHS=arm64 x86_64" ONLY_ACTIVE_ARCH=NO
-  CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO) # ohne Debug-Berechtigung
+  CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO # ohne Debug-Berechtigung
+  DEPLOYMENT_POSTPROCESSING=YES STRIP_INSTALLED_PRODUCT=YES) # ohne Symbole mit lokalen Pfaden
 identity=""
 if security find-identity -v -p codesigning | grep -q "Developer ID Application"; then
   identity="Developer ID Application"
@@ -21,8 +23,7 @@ elif [[ -n "${NOTARY_PROFILE:-}" ]]; then
 fi
 BUILD_DIR="$out" ./install.sh --build "${settings[@]}"
 
-version=$(defaults read "$app/Contents/Info.plist" CFBundleShortVersionString)
-dmg="$PWD/dist/Floatly-$version.dmg"
+dmg="$PWD/dist/Floatly.dmg"
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
 ditto "$app" "$stage/Floatly.app"
@@ -37,3 +38,4 @@ if [[ -n "${NOTARY_PROFILE:-}" ]]; then
   xcrun stapler staple "$dmg"
 fi
 echo "Fertig: $dmg"
+echo "Im DMG öffentlich lesbar: $(codesign -dvv "$app" 2>&1 | grep -m1 ^Authority=)"

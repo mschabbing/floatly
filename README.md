@@ -2,6 +2,16 @@
 
 **Bild in Bild für Safari auf dem Mac.**
 
+### [⬇ Floatly herunterladen](https://github.com/mschabbing/floatly/releases/latest/download/Floatly.dmg)
+
+Für macOS 14 oder neuer mit Safari 17.5, Apple- und Intel-Macs.
+
+1. DMG öffnen und Floatly in den Ordner „Programme“ ziehen.
+2. Floatly öffnen. Blockiert macOS das, unter Systemeinstellungen › Datenschutz & Sicherheit auf „Dennoch öffnen“ klicken.
+3. In Safari unter Einstellungen › Erweiterungen „Floatly“ aktivieren.
+
+## Funktionen
+
 Spielt Videos aus Webseiten in einem schwebenden Fenster ab.
 
 - **Symbolleiste:** Klick auf das Symbol schaltet das Video der Seite um. Bei mehreren Videos gewinnt das laufende, dann das größte sichtbare.
@@ -10,7 +20,7 @@ Spielt Videos aus Webseiten in einem schwebenden Fenster ab.
 - **Einstellungen:** Rechtsklick auf das Symbol in der Symbolleiste. Dort lassen sich der automatische Start und der YouTube-Knopf abschalten.
 - **Tastenkürzel:** ⌥P
 
-## Installieren
+## Selbst bauen
 
 Benötigt macOS 14, Safari 17.5, Xcode und ein kostenloses „Apple Development“-Zertifikat (Xcode › Einstellungen › Accounts).
 

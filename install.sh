@@ -7,8 +7,9 @@ cd "${0:A:h}"
 out="${BUILD_DIR:-$PWD/build}"
 app="$out/Build/Products/Release/Floatly.app"
 
-# Team-ID aus dem vorhandenen "Apple Development"-Zertifikat lesen.
-team=$(security find-certificate -c "Apple Development" -p | openssl x509 -noout -subject -nameopt multiline \
+# Team-ID aus dem Zertifikat lesen. Bei mehreren wählt SIGN_CERT eines aus,
+# z. B. SIGN_CERT="Apple Development: name@example.com"
+team=$(security find-certificate -c "${SIGN_CERT:-Apple Development}" -p | openssl x509 -noout -subject -nameopt multiline \
   | awk -F' = ' '/organizationalUnitName/ { print $2; exit }')
 [[ -n "$team" ]] || { echo "Kein Apple-Development-Zertifikat gefunden (Xcode > Einstellungen > Accounts)."; exit 1 }
 
