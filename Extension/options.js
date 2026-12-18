@@ -86,3 +86,37 @@ browser.commands.getAll().then((commands) => {
     shortcut.split("+").map((key) => symbols[key] ?? key).join("");
   document.getElementById("shortcutRow").hidden = false;
 });
+
+const updateStatus = document.getElementById("updateStatus");
+const updateButton = document.getElementById("updateButton");
+let newVersion = "";
+
+async function showUpdate() {
+  newVersion = await availableUpdate();
+  const { lastCheck } = await browser.storage.local.get({ lastCheck: 0 });
+  updateStatus.textContent = newVersion ? t("updateAvailable", [newVersion])
+    : lastCheck ? t("upToDate") : t("notChecked");
+  updateButton.textContent = newVersion ? t("download") : t("checkNow");
+  document.getElementById("updateSteps").hidden = !newVersion;
+}
+
+updateButton.addEventListener("click", async () => {
+  if (newVersion) {
+    browser.tabs.create({ url: DOWNLOAD });
+    return;
+  }
+  updateButton.disabled = true;
+  try {
+    await checkForUpdate();
+    await showUpdate();
+  } catch (problem) {
+    console.error("Update check failed: " + problem);
+    updateStatus.textContent = t("checkFailed");
+  }
+  updateButton.disabled = false;
+});
+
+browser.storage.onChanged.addListener((changes) => {
+  if ("latestVersion" in changes) showUpdate();
+});
+showUpdate();

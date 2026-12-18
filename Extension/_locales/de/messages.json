@@ -19,5 +19,16 @@
   "controlsSection": {"message": "Bedienung"},
   "shortcutLabel": {"message": "Tastenkürzel"},
   "shortcutHint": {"message": "Ändern unter Safari › Einstellungen › Erweiterungen."},
-  "privacy": {"message": "Änderungen gelten sofort. Alle Einstellungen bleiben auf diesem Mac."}
+  "privacy": {"message": "Änderungen gelten sofort. Alle Einstellungen bleiben auf diesem Mac."},
+  "updateTitle": {"message": "Update"},
+  "updateSection": {"message": "Updates"},
+  "updateLabel": {"message": "Automatisch nach Updates suchen"},
+  "updateHint": {"message": "Fragt einmal am Tag bei GitHub nach der neuesten Versionsnummer."},
+  "updateAvailable": {"message": "Update auf Version $1 laden"},
+  "upToDate": {"message": "Floatly ist aktuell"},
+  "notChecked": {"message": "Noch nicht nach Updates gesucht"},
+  "checkNow": {"message": "Jetzt suchen"},
+  "download": {"message": "Laden"},
+  "checkFailed": {"message": "GitHub ist gerade nicht erreichbar. Versuche es später noch einmal."},
+  "updateSteps": {"message": "DMG öffnen, Floatly in „Programme“ ziehen und „Ersetzen“ wählen. Danach Safari neu starten."}
 }

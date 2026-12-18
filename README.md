@@ -21,10 +21,11 @@ Plays web videos in a floating window.
 - **Automatic:** A video playing with sound keeps floating when you switch tabs and returns to the page when you come back. You can exclude individual websites.
 - **Settings:** Right-click the toolbar icon. You can turn off the automatic start and the YouTube button there.
 - **Keyboard shortcut:** ⌥P
+- **Updates:** Floatly tells you when a new version is available. You can turn this off.
 - **Languages:** English and German
 
 ## Good to know
 
 Safari only allows Picture in Picture after you have interacted with the page itself. If you have not clicked anything there yet, a “Start Picture in Picture” button appears on the video.
 
-The extension needs access to websites to find their videos. It transmits nothing. Only your settings are stored, locally on your Mac.
+The extension needs access to websites to find their videos. It collects and transmits no data about you or the websites you visit. For updates, it only asks GitHub for the latest version number. Your settings stay on your Mac.

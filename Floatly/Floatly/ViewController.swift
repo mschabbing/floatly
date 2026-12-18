@@ -31,6 +31,15 @@ class ViewController: NSViewController, WKNavigationDelegate, WKScriptMessageHan
     }
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as! String
+        webView.evaluateJavaScript("showVersion('\(version)')")
+        Task {
+            // Without a connection the window simply shows no update status.
+            guard let latest = try? await UpdateChecker.latestVersion() else { return }
+            let update = UpdateChecker.isNewer(latest, than: version) ? latest : ""
+            _ = try? await webView.evaluateJavaScript("showUpdate('\(update)')")
+        }
+
         SFSafariExtensionManager.getStateOfSafariExtension(withIdentifier: extensionBundleIdentifier) { (state, error) in
             guard let state = state, error == nil else {
                 // Insert code to inform the user that something went wrong.
@@ -48,6 +57,10 @@ class ViewController: NSViewController, WKNavigationDelegate, WKScriptMessageHan
     }
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        if (message.body as! String == "download-update") {
+            NSWorkspace.shared.open(UpdateChecker.download)
+            return
+        }
         if (message.body as! String != "open-preferences") {
             return;
         }

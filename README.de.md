@@ -21,10 +21,11 @@ Spielt Videos aus Webseiten in einem schwebenden Fenster ab.
 - **Automatisch:** Läuft ein Video mit Ton, schwebt es beim Tabwechsel weiter und springt bei der Rückkehr in die Seite zurück. Ausnahmen für einzelne Websites sind möglich.
 - **Einstellungen:** Rechtsklick auf das Symbol in der Symbolleiste. Dort lassen sich der automatische Start und der YouTube-Knopf abschalten.
 - **Tastenkürzel:** ⌥P
+- **Updates:** Floatly sagt Bescheid, wenn es eine neue Version gibt. Das lässt sich abschalten.
 - **Sprachen:** Deutsch und Englisch
 
 ## Gut zu wissen
 
 Safari erlaubt Bild in Bild erst nach einer Aktion auf der Seite selbst. Hast du dort noch nichts angeklickt, erscheint auf dem Video der Knopf „Bild in Bild starten“.
 
-Die Erweiterung braucht Zugriff auf die Websites, um deren Videos zu finden. Sie überträgt nichts. Gespeichert werden nur deine Einstellungen, und zwar lokal auf dem Mac.
+Die Erweiterung braucht Zugriff auf die Websites, um deren Videos zu finden. Sie sammelt und überträgt keine Daten über dich oder die besuchten Websites. Für Updates fragt sie nur bei GitHub nach der neuesten Versionsnummer. Deine Einstellungen bleiben auf deinem Mac.

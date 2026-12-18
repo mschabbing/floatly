@@ -19,5 +19,16 @@
   "controlsSection": {"message": "Controls"},
   "shortcutLabel": {"message": "Keyboard shortcut"},
   "shortcutHint": {"message": "Change it in Safari › Settings › Extensions."},
-  "privacy": {"message": "Changes apply immediately. All settings stay on this Mac."}
+  "privacy": {"message": "Changes apply immediately. All settings stay on this Mac."},
+  "updateTitle": {"message": "Update"},
+  "updateSection": {"message": "Updates"},
+  "updateLabel": {"message": "Check for updates automatically"},
+  "updateHint": {"message": "Asks GitHub for the latest version number once a day."},
+  "updateAvailable": {"message": "Download update to version $1"},
+  "upToDate": {"message": "Floatly is up to date"},
+  "notChecked": {"message": "Not checked for updates yet"},
+  "checkNow": {"message": "Check Now"},
+  "download": {"message": "Download"},
+  "checkFailed": {"message": "GitHub cannot be reached right now. Try again later."},
+  "updateSteps": {"message": "Open the DMG, drag Floatly to Applications and choose “Replace”. Then restart Safari."}
 }

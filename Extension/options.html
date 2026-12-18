@@ -35,7 +35,7 @@
       form { display: flex; gap: 8px; margin-top: 10px; }
       input[type=text] { flex: 1; min-width: 0; height: 32px; padding: 0 10px; font: inherit; color: inherit; background: var(--field); border: 1px solid light-dark(#c9c9ce, #55555a); border-radius: 7px; }
       button { font: inherit; color: inherit; }
-      form button { height: 32px; padding: 0 14px; font-weight: 500; color: #fff; background: var(--accent); border: 0; border-radius: 7px; }
+      form button, #updateButton { flex: none; height: 32px; padding: 0 14px; font-weight: 500; color: #fff; background: var(--accent); border: 0; border-radius: 7px; }
       :focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 50%, transparent); outline-offset: 1px; }
       #error { color: var(--error); font-size: 13px; }
       #error:not(:empty) { margin-top: 6px; }
@@ -90,9 +90,22 @@
         </div>
       </section>
 
+      <h2 data-i18n="updateSection"></h2>
+      <section class="card">
+        <label class="row">
+          <span><span class="title" data-i18n="updateLabel"></span><span class="muted" data-i18n="updateHint"></span></span>
+          <input type="checkbox" switch id="updateCheck">
+        </label>
+        <div class="row">
+          <span role="status"><span class="title" id="updateStatus"></span><span class="muted" id="updateSteps" data-i18n="updateSteps" hidden></span></span>
+          <button type="button" id="updateButton"></button>
+        </div>
+      </section>
+
       <footer class="muted" data-i18n="privacy"></footer>
     </main>
     <script src="settings.js"></script>
+    <script src="update.js"></script>
     <script src="options.js"></script>
   </body>
 </html>

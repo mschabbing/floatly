@@ -12,8 +12,7 @@ out="$PWD/build/dmg"
 app="$out/Build/Products/Release/Floatly.app"
 
 settings=(-destination "generic/platform=macOS" "ARCHS=arm64 x86_64" ONLY_ACTIVE_ARCH=NO
-  CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO # ohne Debug-Berechtigung
-  DEPLOYMENT_POSTPROCESSING=YES STRIP_INSTALLED_PRODUCT=YES) # ohne Symbole mit lokalen Pfaden
+  DEPLOYMENT_POSTPROCESSING=YES STRIP_INSTALLED_PRODUCT=YES) # ohne Debug-Berechtigung und lokale Pfade
 identity=""
 if security find-identity -v -p codesigning | grep -q "Developer ID Application"; then
   identity="Developer ID Application"
@@ -22,6 +21,13 @@ elif [[ -n "${NOTARY_PROFILE:-}" ]]; then
   echo "Beglaubigen geht nur mit einem Developer-ID-Zertifikat."; exit 1
 fi
 BUILD_DIR="$out" ./install.sh --build "${settings[@]}"
+
+# Ohne Sandbox lädt macOS die Erweiterung nicht; die Debug-Berechtigung gehört nicht ins DMG.
+for bundle in "$app" "$app/Contents/PlugIns/Floatly Extension.appex"; do
+  rights=$(codesign -d --entitlements - --xml "$bundle" 2>/dev/null)
+  [[ "$rights" == *com.apple.security.app-sandbox* ]] || { echo "Sandbox fehlt: $bundle"; exit 1 }
+  [[ "$rights" != *get-task-allow* ]] || { echo "Debug-Berechtigung enthalten: $bundle"; exit 1 }
+done
 
 dmg="$PWD/dist/Floatly.dmg"
 stage=$(mktemp -d)

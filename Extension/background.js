@@ -145,6 +145,12 @@ async function buildMenu() {
     });
   }
   browser.menus.create({
+    id: "update",
+    title: browser.i18n.getMessage("updateTitle"),
+    visible: false,
+    contexts: ["action"],
+  });
+  browser.menus.create({
     id: "options",
     title: browser.i18n.getMessage("openSettings"),
     contexts: ["action"],
@@ -154,14 +160,34 @@ async function buildMenu() {
 browser.menus.onClicked.addListener(async ({ menuItemId }) => {
   if (menuItemId === "options") {
     await browser.runtime.openOptionsPage();
+  } else if (menuItemId === "update") {
+    await browser.tabs.create({ url: DOWNLOAD });
   } else if (menuItemId in SWITCHES) {
     const settings = await browser.storage.local.get(DEFAULTS);
     await browser.storage.local.set({ [menuItemId]: !settings[menuItemId] });
   }
 });
 
+async function showUpdate(settings) {
+  const version = settings.updateCheck ? await availableUpdate() : "";
+  browser.action.setBadgeText({ text: version ? "1" : "" });
+  browser.menus.update("update", {
+    visible: version !== "",
+    title: browser.i18n.getMessage("updateAvailable", [version]),
+  });
+}
+
+// Runs whenever Safari starts this script, but asks GitHub once a day at most.
+async function dailyCheck() {
+  const { updateCheck, lastCheck } = await browser.storage.local.get({ ...DEFAULTS, lastCheck: 0 });
+  if (updateCheck && Date.now() - lastCheck > 24 * 60 * 60 * 1000) await checkForUpdate();
+}
+
+browser.action.setBadgeBackgroundColor({ color: "#c74a05" });
 buildMenu()
   .then(() => watchSettings((settings) => {
     for (const id of Object.keys(SWITCHES)) browser.menus.update(id, { checked: settings[id] });
+    return showUpdate(settings);
   }))
   .catch((error) => console.error("Menu failed: " + error));
+dailyCheck().catch((error) => console.error("Update check failed: " + error)); // e.g. offline
